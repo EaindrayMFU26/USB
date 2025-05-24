@@ -19,6 +19,8 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "usb_device.h"
+#include "usbd_cdc_if.h"
+#include  <string.h>
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -44,7 +46,10 @@
 SPI_HandleTypeDef hspi1;
 
 /* USER CODE BEGIN PV */
+void USB_RECEIVE_CALLBACK(uint8_t *buf, uint32_t len){
+	CDC_Transmit_FS(buf, len);
 
+}
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -57,7 +62,7 @@ static void MX_SPI1_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+uint8_t tx_buf[20] = "Hello world \r\n";
 /* USER CODE END 0 */
 
 /**
@@ -102,7 +107,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	  CDC_Transmit_FS("Hello\r\n", 7);
+	  //CDC_Transmit_FS(tx_buf, strlen( (char*)tx_buf) );
 	  HAL_Delay(1000);
   }
   /* USER CODE END 3 */
